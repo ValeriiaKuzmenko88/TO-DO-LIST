@@ -1,0 +1,177 @@
+:root {
+  --bg: #f7fafc;
+  --card: #ffffff;
+  --text: #0b1220;
+  --muted: #6b7280;
+  --accent: #4f46e5;
+  --danger: #ef4444;
+  --border: #e6edf6;
+  --radius: 12px;
+  --gap: 12px;
+  --font: "Ubuntu", sans-serif;
+}
+
+body.dark-theme {
+  --bg: #0b1220;
+  --card: #0f1724;
+  --text: #e6eefc;
+  --muted: #9aa6bf;
+  --accent: #8ea8ff;
+  --danger: #ff6b6b;
+  --border: #1b2430;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  
+}
+
+body {
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  font-family: var(--font);
+  color: var(--text);
+}
+
+.container {
+  width: 420px;
+}
+
+.box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+  position: relative;
+}
+
+.box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.box-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+#themeToggle {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--text);
+}
+
+/*
+#themeToggle:hover {
+  background: rgba(0, 0, 0, 0.04);
+  transform: translateY(-1px);
+}
+*/
+#inputBox {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fbfdff;
+  font-size: 15px;
+  margin-bottom: 14px;
+  outline: none;
+  color: var(--text);
+}
+
+body.dark-theme #inputBox {
+  background: #0b1320;
+  color: var(--text);
+}
+
+#inputBox::placeholder {
+  color: var(--muted);
+}
+
+#list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  color: var(--text);
+}
+
+#list li .task-text {
+  flex: 1;
+  margin-right: 8px;
+  line-height: 1.2;
+}
+
+#list li i {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent);
+  font-style: normal;
+  user-select: none;
+  line-height: 1;
+}
+
+#list li i::before {
+  content: "✕";
+  font-size: 14px;
+}
+
+#list li i:hover {
+  background: var(--danger);
+  color: #fff;
+  transform: scale(1.03);
+}
+
+#list li.done .task-text {
+  color: var(--muted);
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+
+#inputBox:focus {
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.06);
+}
+
+#inputBox:focus-visible,
+#list li:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.12);
+  outline-offset: 3px;
+}
